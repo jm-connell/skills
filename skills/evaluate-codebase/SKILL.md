@@ -1,7 +1,7 @@
 ---
 name: evaluate-codebase
 description: Evaluate and grade a whole codebase the way a principal engineer would when deciding whether to inherit, invest in, or ship it. Runs the project's own build, tests, linters and audits, reviews 16 weighted categories (correctness, security, architecture, testing, data, operations and more) with file-and-line evidence, and writes a scored report with typed, prioritised findings. Use this whenever the user asks to evaluate, audit, grade, score, assess or review an entire codebase or repository, asks "how good is this code", "is this production ready", "should we inherit / buy / ship this", wants a technical due-diligence or code health check, or wants a baseline before a big refactor, even if they never say "evaluate". Not for reviewing a single diff or pull request, and not for a security-only audit.
-argument-hint: "[quick|standard|deep] [static] [path or focus]"
+argument-hint: "[quick | standard | deep]"
 ---
 
 # Evaluate Codebase
@@ -63,7 +63,9 @@ Unless the user already named a level, stop and ask. This is the one question th
 
 Show the measured size, what each level would cover on this repository, a rough cost, and your recommendation. Use the question tool if one is available so the user can answer in one click.
 
-Any level can be run **static**: nothing from the repository is executed, the gates step is skipped, and the report says so. Offer it when the code is not the user's own or they would rather not run it.
+Any level can be run without executing anything from the repository: the gates step is skipped and the report says so. Do this when the user asks in any words ("don't run anything", "static only"), and offer it when the code is not their own.
+
+If the user named a folder or an area to concentrate on ("just the backend", "focus on security"), evaluate that, and state the narrowed scope at the top of the report. Categories outside the scope are N/A.
 
 **Rough cost.** Give one rounded figure per level and call it rough; real usage can differ by half in either direction with the model, how tangled the code is, and how noisy the tool output is.
 
