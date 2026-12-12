@@ -64,3 +64,7 @@ mkdir -p ~/.claude/agents && curl -fsSL https://raw.githubusercontent.com/jm-con
 ## Working on these skills
 
 Clone the repository and run `./install.sh` to link every skill and agent into `~/.claude`, so edits here take effect in new sessions.
+
+## Licence
+
+[MIT](LICENSE).
